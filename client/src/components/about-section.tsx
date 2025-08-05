@@ -57,42 +57,248 @@ export default function AboutSection() {
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
-          <motion.div variants={itemVariants}>
+          <motion.div 
+            variants={itemVariants}
+            className="relative"
+          >
             <motion.div
-              className="w-24 h-24 mx-auto mb-6 bg-gradient-to-r from-royal-blue to-electric-blue rounded-full flex items-center justify-center"
+              className="w-32 h-32 mx-auto mb-6 bg-gradient-to-r from-royal-blue to-electric-blue rounded-full flex items-center justify-center relative overflow-hidden"
               variants={floatVariants}
               animate="animate"
+              whileHover={{
+                scale: 1.2,
+                rotate: 360,
+                boxShadow: "0 0 50px rgba(59, 130, 246, 0.8)"
+              }}
+              transition={{
+                scale: { duration: 0.5 },
+                rotate: { duration: 1 },
+                boxShadow: { duration: 0.5 }
+              }}
             >
-              <Scissors className="w-8 h-8 text-white" />
+              {/* Rotating ring effect */}
+              <motion.div
+                className="absolute inset-2 rounded-full border-2 border-white/30"
+                animate={{
+                  rotate: [0, -360],
+                  scale: [1, 1.1, 1]
+                }}
+                transition={{
+                  rotate: { duration: 4, repeat: Infinity, ease: "linear" },
+                  scale: { duration: 2, repeat: Infinity, ease: "easeInOut" }
+                }}
+              />
+              
+              {/* Pulsing background */}
+              <motion.div
+                className="absolute inset-0 rounded-full bg-white/10"
+                animate={{
+                  scale: [0.8, 1.2, 0.8],
+                  opacity: [0.3, 0.7, 0.3]
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              />
+              
+              <motion.div
+                animate={{
+                  rotate: [0, 15, -15, 0],
+                  scale: [1, 1.1, 1]
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+                className="relative z-10"
+              >
+                <Scissors className="w-12 h-12 text-white" />
+              </motion.div>
             </motion.div>
-            <h3 className="text-xl font-semibold mb-3">Expert Craftsmanship</h3>
-            <p className="text-gray-300">Precision cuts with traditional techniques</p>
+            
+            <motion.h3 
+              className="text-2xl font-bold mb-3 text-gradient"
+              whileHover={{ 
+                scale: 1.05,
+                textShadow: "0 0 20px rgba(59, 130, 246, 0.8)"
+              }}
+            >
+              Expert Craftsmanship
+            </motion.h3>
+            <motion.p 
+              className="text-gray-300 text-lg"
+              whileHover={{ color: "rgb(255, 255, 255)" }}
+            >
+              Precision cuts with traditional techniques
+            </motion.p>
           </motion.div>
           
-          <motion.div variants={itemVariants}>
+          <motion.div 
+            variants={itemVariants}
+            className="relative"
+          >
             <motion.div
-              className="w-24 h-24 mx-auto mb-6 bg-gradient-to-r from-royal-blue to-electric-blue rounded-full flex items-center justify-center"
+              className="w-32 h-32 mx-auto mb-6 bg-gradient-to-r from-royal-blue to-electric-blue rounded-full flex items-center justify-center relative overflow-hidden"
               variants={floatVariants}
               animate="animate"
+              whileHover={{
+                scale: 1.2,
+                rotate: -360,
+                boxShadow: "0 0 50px rgba(59, 130, 246, 0.8)"
+              }}
+              transition={{
+                scale: { duration: 0.5 },
+                rotate: { duration: 1 },
+                boxShadow: { duration: 0.5 }
+              }}
               style={{ animationDelay: "1s" }}
             >
-              <Crown className="w-8 h-8 text-white" />
+              {/* Crown particles */}
+              {[...Array(8)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute w-1 h-1 bg-yellow-400 rounded-full"
+                  style={{
+                    left: `${50 + 30 * Math.cos(i * Math.PI / 4)}%`,
+                    top: `${50 + 30 * Math.sin(i * Math.PI / 4)}%`,
+                  }}
+                  animate={{
+                    scale: [0, 1.5, 0],
+                    opacity: [0, 1, 0],
+                    rotate: [0, 360]
+                  }}
+                  transition={{
+                    duration: 2,
+                    delay: i * 0.2,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                />
+              ))}
+              
+              <motion.div
+                animate={{
+                  rotate: [0, -10, 10, 0],
+                  scale: [1, 1.2, 1]
+                }}
+                transition={{
+                  duration: 2.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 1
+                }}
+                className="relative z-10"
+              >
+                <Crown className="w-12 h-12 text-white" />
+              </motion.div>
             </motion.div>
-            <h3 className="text-xl font-semibold mb-3">Royal Treatment</h3>
-            <p className="text-gray-300">Luxury experience for every client</p>
+            
+            <motion.h3 
+              className="text-2xl font-bold mb-3 text-gradient"
+              whileHover={{ 
+                scale: 1.05,
+                textShadow: "0 0 20px rgba(59, 130, 246, 0.8)"
+              }}
+            >
+              Royal Treatment
+            </motion.h3>
+            <motion.p 
+              className="text-gray-300 text-lg"
+              whileHover={{ color: "rgb(255, 255, 255)" }}
+            >
+              Luxury experience for every client
+            </motion.p>
           </motion.div>
           
-          <motion.div variants={itemVariants}>
+          <motion.div 
+            variants={itemVariants}
+            className="relative"
+          >
             <motion.div
-              className="w-24 h-24 mx-auto mb-6 bg-gradient-to-r from-royal-blue to-electric-blue rounded-full flex items-center justify-center"
+              className="w-32 h-32 mx-auto mb-6 bg-gradient-to-r from-royal-blue to-electric-blue rounded-full flex items-center justify-center relative overflow-hidden"
               variants={floatVariants}
               animate="animate"
+              whileHover={{
+                scale: 1.2,
+                rotate: 720,
+                boxShadow: "0 0 50px rgba(59, 130, 246, 0.8)"
+              }}
+              transition={{
+                scale: { duration: 0.5 },
+                rotate: { duration: 1.5 },
+                boxShadow: { duration: 0.5 }
+              }}
               style={{ animationDelay: "2s" }}
             >
-              <Star className="w-8 h-8 text-white" />
+              {/* Star trail effect */}
+              <motion.div
+                className="absolute inset-0"
+                animate={{
+                  rotate: [0, 360]
+                }}
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "linear"
+                }}
+              >
+                {[...Array(5)].map((_, i) => (
+                  <motion.div
+                    key={i}
+                    className="absolute w-2 h-2 bg-yellow-400 rounded-full"
+                    style={{
+                      left: `${50 + 40 * Math.cos(i * 2 * Math.PI / 5)}%`,
+                      top: `${50 + 40 * Math.sin(i * 2 * Math.PI / 5)}%`,
+                    }}
+                    animate={{
+                      scale: [0.5, 1.5, 0.5],
+                      opacity: [0.3, 1, 0.3]
+                    }}
+                    transition={{
+                      duration: 1.5,
+                      delay: i * 0.3,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  />
+                ))}
+              </motion.div>
+              
+              <motion.div
+                animate={{
+                  rotate: [0, 20, -20, 0],
+                  scale: [1, 1.1, 1]
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 2
+                }}
+                className="relative z-10"
+              >
+                <Star className="w-12 h-12 text-white" />
+              </motion.div>
             </motion.div>
-            <h3 className="text-xl font-semibold mb-3">Premium Service</h3>
-            <p className="text-gray-300">Modern style meets classic tradition</p>
+            
+            <motion.h3 
+              className="text-2xl font-bold mb-3 text-gradient"
+              whileHover={{ 
+                scale: 1.05,
+                textShadow: "0 0 20px rgba(59, 130, 246, 0.8)"
+              }}
+            >
+              Premium Service
+            </motion.h3>
+            <motion.p 
+              className="text-gray-300 text-lg"
+              whileHover={{ color: "rgb(255, 255, 255)" }}
+            >
+              Modern style meets classic tradition
+            </motion.p>
           </motion.div>
         </motion.div>
         

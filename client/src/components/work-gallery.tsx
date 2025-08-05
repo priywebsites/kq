@@ -1,6 +1,10 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import work1 from "../assets/images/work1.jpeg";
+import work2 from "../assets/images/work2.jpeg";
+import work3 from "../assets/images/work3.jpeg";
+import work4 from "../assets/images/work4.jpeg";
 
 export default function WorkGallery() {
   const ref = useRef(null);
@@ -8,20 +12,24 @@ export default function WorkGallery() {
 
   const workImages = [
     {
-      title: "Classic Fade",
-      image: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+      title: "Precision Fade",
+      image: work1,
+      description: "Master craftsmanship in every detail"
     },
     {
-      title: "Design Work",
-      image: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+      title: "Creative Design",
+      image: work2,
+      description: "Artistic flair meets technical skill"
     },
     {
-      title: "Beard & Lineup",
-      image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+      title: "Classic Style",
+      image: work3,
+      description: "Timeless elegance redefined"
     },
     {
-      title: "Kid's Style",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+      title: "Royal Treatment",
+      image: work4,
+      description: "Luxury grooming experience"
     },
   ];
 
@@ -62,7 +70,7 @@ export default function WorkGallery() {
         </motion.h2>
         
         <motion.div
-          className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto"
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
@@ -70,33 +78,121 @@ export default function WorkGallery() {
           {workImages.map((work, index) => (
             <motion.div
               key={work.title}
-              className="relative overflow-hidden rounded-2xl group cursor-pointer"
+              className="relative overflow-hidden rounded-3xl group cursor-pointer"
               variants={itemVariants}
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              whileHover={{ 
+                scale: 1.08,
+                rotateY: 5,
+                rotateX: 2,
+                z: 50
+              }}
+              transition={{ 
+                type: "spring", 
+                stiffness: 400, 
+                damping: 25,
+                duration: 0.6
+              }}
+              style={{
+                transformStyle: "preserve-3d",
+                perspective: "1000px"
+              }}
             >
-              <motion.img
-                src={work.image}
-                alt={work.title}
-                className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
-                loading="lazy"
-              />
-              
               <motion.div
-                className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center p-6"
-                initial={{ opacity: 0 }}
-                whileHover={{ opacity: 1 }}
+                className="relative overflow-hidden rounded-3xl"
+                whileHover={{ 
+                  boxShadow: "0 25px 50px rgba(59, 130, 246, 0.4), 0 0 100px rgba(14, 165, 233, 0.3)",
+                }}
+                transition={{ duration: 0.5 }}
               >
-                <span className="text-white font-bold text-lg">{work.title}</span>
+                <motion.img
+                  src={work.image}
+                  alt={work.title}
+                  className="w-full h-80 object-cover"
+                  loading="lazy"
+                  whileHover={{ 
+                    scale: 1.15,
+                    rotate: 2
+                  }}
+                  transition={{ duration: 0.6, ease: "easeOut" }}
+                />
+                
+                {/* Animated particles overlay */}
+                <motion.div
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100"
+                  initial={{ opacity: 0 }}
+                  whileHover={{ opacity: 1 }}
+                  transition={{ duration: 0.4 }}
+                >
+                  {[...Array(20)].map((_, i) => (
+                    <motion.div
+                      key={i}
+                      className="absolute w-1 h-1 bg-royal-blue rounded-full"
+                      style={{
+                        left: `${Math.random() * 100}%`,
+                        top: `${Math.random() * 100}%`,
+                      }}
+                      animate={{
+                        scale: [0, 1, 0],
+                        opacity: [0, 1, 0],
+                        rotate: [0, 360],
+                      }}
+                      transition={{
+                        duration: 2,
+                        delay: i * 0.1,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
+                    />
+                  ))}
+                </motion.div>
+                
+                {/* Glass overlay with content */}
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-8"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileHover={{ 
+                    opacity: 1, 
+                    y: 0
+                  }}
+                  transition={{ duration: 0.4 }}
+                >
+                  <motion.h3 
+                    className="text-white font-bold text-2xl mb-2"
+                    initial={{ y: 20, opacity: 0 }}
+                    whileHover={{ y: 0, opacity: 1 }}
+                    transition={{ delay: 0.1, duration: 0.3 }}
+                  >
+                    {work.title}
+                  </motion.h3>
+                  <motion.p 
+                    className="text-gray-300 text-sm"
+                    initial={{ y: 20, opacity: 0 }}
+                    whileHover={{ y: 0, opacity: 1 }}
+                    transition={{ delay: 0.2, duration: 0.3 }}
+                  >
+                    {work.description}
+                  </motion.p>
+                </motion.div>
+                
+                {/* Electric border effect */}
+                <motion.div
+                  className="absolute inset-0 rounded-3xl border-2 border-transparent"
+                  style={{
+                    background: "linear-gradient(45deg, transparent, rgba(59, 130, 246, 0.3), transparent, rgba(14, 165, 233, 0.3), transparent)",
+                    backgroundSize: "400% 400%"
+                  }}
+                  animate={{
+                    backgroundPosition: ["0% 0%", "100% 100%", "0% 0%"]
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    ease: "linear"
+                  }}
+                  initial={{ opacity: 0 }}
+                  whileHover={{ opacity: 1 }}
+                />
               </motion.div>
-              
-              {/* Glow effect on hover */}
-              <motion.div
-                className="absolute inset-0 rounded-2xl"
-                initial={{ boxShadow: "0 0 0 rgba(59, 130, 246, 0)" }}
-                whileHover={{ boxShadow: "0 0 30px rgba(59, 130, 246, 0.5)" }}
-                transition={{ duration: 0.3 }}
-              />
             </motion.div>
           ))}
         </motion.div>

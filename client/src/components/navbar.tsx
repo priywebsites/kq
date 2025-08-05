@@ -33,10 +33,47 @@ export default function Navbar() {
         <div className="flex justify-between items-center h-16">
           <motion.div
             className="flex-shrink-0"
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ 
+              scale: 1.1,
+              rotateY: 10,
+              rotateZ: 5 
+            }}
             transition={{ type: "spring", stiffness: 400, damping: 17 }}
+            animate={{
+              rotateZ: [0, 2, -2, 0],
+            }}
+            style={{
+              transformStyle: "preserve-3d",
+              perspective: "1000px"
+            }}
           >
-            <span className="text-2xl font-bold text-gradient">K&Q</span>
+            <motion.span 
+              className="text-2xl font-bold text-gradient relative"
+              whileHover={{
+                textShadow: "0 0 20px rgba(59, 130, 246, 0.8)"
+              }}
+              animate={{
+                textShadow: [
+                  "0 0 10px rgba(59, 130, 246, 0.5)",
+                  "0 0 20px rgba(59, 130, 246, 0.8)",
+                  "0 0 10px rgba(59, 130, 246, 0.5)"
+                ]
+              }}
+              transition={{
+                textShadow: {
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                },
+                rotateZ: {
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }
+              }}
+            >
+              K&Q
+            </motion.span>
           </motion.div>
 
           <div className="hidden md:block">
@@ -52,11 +89,63 @@ export default function Navbar() {
                   key={item.name}
                   onClick={() => scrollToSection(item.id)}
                   className="hover:text-royal-blue transition-all duration-300 relative group"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  whileHover={{ 
+                    scale: 1.1,
+                    rotateY: 5,
+                    textShadow: "0 0 15px rgba(59, 130, 246, 0.8)"
+                  }}
+                  whileTap={{ 
+                    scale: 0.9,
+                    rotateZ: 5
+                  }}
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 >
-                  {item.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-royal-blue transition-all duration-300 group-hover:w-full"></span>
+                  <motion.span
+                    animate={{
+                      y: [0, -2, 0],
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: Math.random() * 2
+                    }}
+                  >
+                    {item.name}
+                  </motion.span>
+                  <motion.span 
+                    className="absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-royal-blue to-electric-blue"
+                    initial={{ width: 0 }}
+                    whileHover={{ width: "100%" }}
+                    transition={{ duration: 0.3 }}
+                  />
+                  
+                  {/* Particle effect on hover */}
+                  <motion.div
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100"
+                    initial={{ opacity: 0 }}
+                    whileHover={{ opacity: 1 }}
+                  >
+                    {[...Array(6)].map((_, i) => (
+                      <motion.div
+                        key={i}
+                        className="absolute w-1 h-1 bg-royal-blue rounded-full"
+                        style={{
+                          left: `${Math.random() * 100}%`,
+                          top: `${Math.random() * 100}%`,
+                        }}
+                        animate={{
+                          scale: [0, 1, 0],
+                          opacity: [0, 1, 0],
+                        }}
+                        transition={{
+                          duration: 1,
+                          delay: i * 0.1,
+                          repeat: Infinity,
+                        }}
+                      />
+                    ))}
+                  </motion.div>
                 </motion.button>
               ))}
             </div>
