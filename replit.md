@@ -4,11 +4,13 @@ This is a luxury barbershop website for "Kings & Queens Exquisite Cuts" built as
 
 ## Deployment Configuration
 
-The project is configured for auto-scale deployment on Vercel with serverless architecture:
-- **Framework:** Vite (automatically detected)
-- **Build Command:** `vite build`
-- **Output Directory:** `dist`
-- **Auto-scaling:** Enabled with serverless functions
+The project is configured for Replit Autoscale deployment:
+- **Platform:** Replit Autoscale
+- **Run Command:** `npm run start`
+- **Dev Command:** `npm run dev`
+- **Build Command:** `npm run build`
+- **Deployment Target:** `autoscale`
+- **Auto-scaling:** Enabled with traffic-based scaling
 - **CDN:** Global edge deployment for static assets
 
 # User Preferences
@@ -83,10 +85,11 @@ Preferred communication style: Simple, everyday language.
 - Replit-specific plugins for development environment integration
 
 **Deployment Tools**:
-- Vercel configuration (`vercel.json`) for auto-scale deployment
-- Serverless functions for API endpoints (`api/index.js`)
+- Replit Autoscale configuration for traffic-based scaling
+- Express.js server with production optimizations
 - Static build optimization with Vite
 - Environment variable management for production
+- Cycles-based pricing with efficient resource usage
 
 **Styling Utilities**:
 - Class Variance Authority for component variant management
