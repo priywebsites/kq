@@ -97,6 +97,22 @@ export default function WorkGallery() {
                 perspective: "1000px"
               }}
             >
+              {/* Subtle light behind image */}
+              <motion.div
+                className="absolute -inset-4 bg-gradient-radial from-royal-blue/20 via-electric-blue/10 to-transparent rounded-3xl blur-xl opacity-0 group-hover:opacity-100"
+                animate={{
+                  opacity: [0.3, 0.6, 0.3],
+                  scale: [0.9, 1.1, 0.9]
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+                style={{
+                  background: `radial-gradient(circle at center, rgba(59, 130, 246, 0.3) 0%, rgba(14, 165, 233, 0.2) 30%, rgba(59, 130, 246, 0.1) 60%, transparent 100%)`
+                }}
+              />
               <motion.div
                 className="relative overflow-hidden rounded-3xl"
                 whileHover={{ 

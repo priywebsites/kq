@@ -41,10 +41,24 @@ export default function LocationSection() {
             <div className="glass-effect rounded-2xl p-8">
               <div className="flex items-center mb-6">
                 <motion.div
+                  className="relative"
                   animate={{ y: [0, -5, 0] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 >
-                  <MapPin className="w-8 h-8 text-royal-blue mr-4" />
+                  {/* Subtle light behind icon */}
+                  <motion.div
+                    className="absolute -inset-2 bg-royal-blue/30 rounded-full blur-lg"
+                    animate={{
+                      opacity: [0.3, 0.7, 0.3],
+                      scale: [0.8, 1.2, 0.8]
+                    }}
+                    transition={{
+                      duration: 2.5,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  />
+                  <MapPin className="w-8 h-8 text-royal-blue mr-4 relative z-10" />
                 </motion.div>
                 <div>
                   <h3 className="text-xl font-bold">Visit Our Shop</h3>
@@ -86,7 +100,22 @@ export default function LocationSection() {
             <div className="glass-effect rounded-2xl p-8">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center">
-                  <Clock className="w-8 h-8 text-royal-blue mr-4" />
+                  <motion.div className="relative">
+                    {/* Subtle light behind clock icon */}
+                    <motion.div
+                      className="absolute -inset-2 bg-royal-blue/30 rounded-full blur-lg"
+                      animate={{
+                        opacity: [0.3, 0.7, 0.3],
+                        scale: [0.8, 1.2, 0.8]
+                      }}
+                      transition={{
+                        duration: 3,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
+                    />
+                    <Clock className="w-8 h-8 text-royal-blue mr-4 relative z-10" />
+                  </motion.div>
                   <h3 className="text-xl font-bold">Business Hours</h3>
                 </div>
                 
@@ -121,7 +150,22 @@ export default function LocationSection() {
 
               <div className="border-t border-gray-600 pt-6">
                 <div className="flex items-center mb-4">
-                  <Phone className="w-6 h-6 text-royal-blue mr-4" />
+                  <motion.div className="relative">
+                    {/* Subtle light behind phone icon */}
+                    <motion.div
+                      className="absolute -inset-1.5 bg-royal-blue/25 rounded-full blur-md"
+                      animate={{
+                        opacity: [0.2, 0.5, 0.2],
+                        scale: [0.9, 1.1, 0.9]
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
+                    />
+                    <Phone className="w-6 h-6 text-royal-blue mr-4 relative z-10" />
+                  </motion.div>
                   <div>
                     <p className="font-bold">Call Us</p>
                     <motion.a
