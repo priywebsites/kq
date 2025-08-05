@@ -6,9 +6,9 @@ This is a luxury barbershop website for "Kings & Queens Exquisite Cuts" built as
 
 The project is configured for Replit Autoscale deployment:
 - **Platform:** Replit Autoscale
-- **Run Command:** `npm run start`
-- **Dev Command:** `npm run dev`
+- **Run Command:** `npm start`
 - **Build Command:** `npm run build`
+- **Dev Command:** `npm run dev`
 - **Deployment Target:** `autoscale`
 - **Auto-scaling:** Enabled with traffic-based scaling
 - **CDN:** Global edge deployment for static assets

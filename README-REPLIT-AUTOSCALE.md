@@ -6,9 +6,9 @@ This Kings & Queens Exquisite Cuts website is configured for Replit Autoscale de
 
 ### Build Configuration
 
-**Run Command:** `npm run start`
+**Run Command:** `npm start`
+**Build Command:** `npm run build`
 **Development Command:** `npm run dev`
-**Build Process:** Automatic with Node.js 20
 **Deployment Target:** `autoscale`
 
 ### Required .replit Configuration
@@ -21,7 +21,8 @@ modules = ["nodejs-20", "web"]
 hidden = [".config", "package-lock.json"]
 
 [deployment]
-run = ["sh", "-c", "npm run start"]
+build = ["sh", "-c", "npm run build"]
+run = ["sh", "-c", "npm start"]
 deploymentTarget = "autoscale"
 ignorePorts = false
 
@@ -54,7 +55,7 @@ NODE_ENV = "production"
 
 **For Production:**
 - Build Command: `npm run build`
-- Start Command: `npm run start`
+- Start Command: `npm start`
 
 **For Development:**
 - Dev Command: `npm run dev`
@@ -101,7 +102,7 @@ npm run dev
 npm run build
 
 # Start production server
-npm run start
+npm start
 
 # Type checking
 npm run check
