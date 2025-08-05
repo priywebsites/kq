@@ -2,6 +2,15 @@
 
 This is a luxury barbershop website for "Kings & Queens Exquisite Cuts" built as a modern, premium showcase site. The application features a React frontend with Express backend, designed to provide an ultra-premium user experience with extensive animations, gradient backgrounds, and a sophisticated black/white/gray color scheme with modern blue accents. The site includes business information, services, reviews, gallery, and contact details with real-time business hours tracking.
 
+## Deployment Configuration
+
+The project is configured for auto-scale deployment on Vercel with serverless architecture:
+- **Framework:** Vite (automatically detected)
+- **Build Command:** `vite build`
+- **Output Directory:** `dist`
+- **Auto-scaling:** Enabled with serverless functions
+- **CDN:** Global edge deployment for static assets
+
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
@@ -72,6 +81,12 @@ Preferred communication style: Simple, everyday language.
 - TSX for TypeScript execution in development
 - ESBuild for production builds
 - Replit-specific plugins for development environment integration
+
+**Deployment Tools**:
+- Vercel configuration (`vercel.json`) for auto-scale deployment
+- Serverless functions for API endpoints (`api/index.js`)
+- Static build optimization with Vite
+- Environment variable management for production
 
 **Styling Utilities**:
 - Class Variance Authority for component variant management
