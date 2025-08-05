@@ -38,31 +38,7 @@ export default function HeroSection() {
         />
       ))}
       
-      {/* Matrix rain effect */}
-      <div className="absolute inset-0 opacity-20">
-        {[...Array(20)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute text-royal-blue text-xs font-mono"
-            style={{
-              left: `${i * 5}%`,
-              top: 0,
-            }}
-            animate={{
-              y: ["0vh", "100vh"],
-              opacity: [0, 1, 0],
-            }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: "linear",
-              delay: i * 0.2,
-            }}
-          >
-            {Array.from({ length: 20 }, () => Math.random().toString(36)[2]).join('')}
-          </motion.div>
-        ))}
-      </div>
+
       
       <motion.div
         className="text-center z-10 max-w-4xl mx-auto px-4"

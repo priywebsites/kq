@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Scissors, Crown, Star } from "lucide-react";
+import aboutHero from "../assets/images/about-hero.jpeg";
 
 export default function AboutSection() {
   const ref = useRef(null);
@@ -303,15 +304,135 @@ export default function AboutSection() {
         </motion.div>
         
         <motion.div
-          className="max-w-4xl mx-auto"
-          variants={itemVariants}
+          className="grid lg:grid-cols-2 gap-16 items-center max-w-7xl mx-auto mt-16"
+          variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          transition={{ delay: 0.8 }}
         >
-          <p className="text-xl leading-relaxed text-gray-200">
-            Kings & Queens Exquisite Cuts offers premium grooming with a modern touch. Founded by skilled barbers from Jamaica, we blend tradition with top-tier service. Step into royalty with every visit.
-          </p>
+          <motion.div
+            variants={itemVariants}
+            className="relative"
+          >
+            <motion.div
+              className="relative overflow-hidden rounded-3xl group"
+              whileHover={{
+                scale: 1.05,
+                rotateY: 5,
+                rotateX: 2
+              }}
+              transition={{ duration: 0.6 }}
+              style={{
+                transformStyle: "preserve-3d",
+                perspective: "1000px"
+              }}
+            >
+              <motion.img
+                src={aboutHero}
+                alt="Kings & Queens Exquisite Cuts Interior"
+                className="w-full h-96 object-cover rounded-3xl"
+                whileHover={{
+                  scale: 1.1,
+                  filter: "brightness(1.1)"
+                }}
+                transition={{ duration: 0.8 }}
+              />
+              
+              {/* Animated overlay particles */}
+              <motion.div
+                className="absolute inset-0 opacity-0 group-hover:opacity-100"
+                initial={{ opacity: 0 }}
+                whileHover={{ opacity: 1 }}
+                transition={{ duration: 0.5 }}
+              >
+                {[...Array(25)].map((_, i) => (
+                  <motion.div
+                    key={i}
+                    className="absolute w-1 h-1 bg-royal-blue rounded-full"
+                    style={{
+                      left: `${Math.random() * 100}%`,
+                      top: `${Math.random() * 100}%`,
+                    }}
+                    animate={{
+                      scale: [0, 2, 0],
+                      opacity: [0, 1, 0],
+                      y: [0, -50, -100],
+                    }}
+                    transition={{
+                      duration: 3,
+                      delay: i * 0.1,
+                      repeat: Infinity,
+                      ease: "easeOut"
+                    }}
+                  />
+                ))}
+              </motion.div>
+
+              {/* Glowing border effect */}
+              <motion.div
+                className="absolute inset-0 rounded-3xl border-2 border-transparent"
+                style={{
+                  background: "linear-gradient(45deg, transparent, rgba(59, 130, 246, 0.6), transparent)",
+                  backgroundSize: "400% 400%"
+                }}
+                animate={{
+                  backgroundPosition: ["0% 0%", "100% 100%", "0% 0%"]
+                }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "linear"
+                }}
+                initial={{ opacity: 0 }}
+                whileHover={{ opacity: 1 }}
+              />
+            </motion.div>
+          </motion.div>
+
+          <motion.div
+            variants={itemVariants}
+            className="space-y-8"
+          >
+            <motion.p 
+              className="text-2xl leading-relaxed text-gray-200"
+              whileHover={{
+                scale: 1.02,
+                color: "rgb(255, 255, 255)",
+                textShadow: "0 0 20px rgba(59, 130, 246, 0.3)"
+              }}
+              transition={{ duration: 0.3 }}
+            >
+              Kings & Queens Exquisite Cuts offers premium grooming with a modern touch. Founded by skilled barbers from Jamaica, we blend tradition with top-tier service.
+            </motion.p>
+            
+            <motion.p 
+              className="text-xl text-gray-300"
+              whileHover={{
+                scale: 1.02,
+                color: "rgb(59, 130, 246)",
+                textShadow: "0 0 15px rgba(59, 130, 246, 0.5)"
+              }}
+              transition={{ duration: 0.3 }}
+            >
+              Step into royalty with every visit.
+            </motion.p>
+
+            {/* Animated quote marks */}
+            <motion.div
+              className="flex space-x-4 text-6xl text-royal-blue/30"
+              animate={{
+                scale: [1, 1.1, 1],
+                opacity: [0.3, 0.6, 0.3]
+              }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
+              <span>"</span>
+              <span>"</span>
+            </motion.div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
